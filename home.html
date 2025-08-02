@@ -1,0 +1,38 @@
+<!-- api/templates/home.html -->
+ {% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Home</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <h1>All Products</h1>
+    <a href="{% url 'add_product' %}">Add New Product</a>
+    <br><br>
+    
+    {% if products %}
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.price }}</td>
+                <td>{{ product.description }}</td>
+                <td>
+                    <a href="{% url 'edit_product' product.id %}">Edit</a> |
+                    <a href="{% url 'delete_product' product.id %}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No products found.</p>
+    {% endif %}
+</body>
+</html>
